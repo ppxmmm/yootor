@@ -14,7 +14,7 @@ import {
   FileText,
   Users,
 } from "lucide-react";
-import { Brand, TreeArt } from "./brand";
+import { Brand } from "./brand";
 import "./auth-experience.css";
 export function AuthForm({ register = false }: { register?: boolean }) {
   const [step, setStep] = useState(0),
@@ -137,9 +137,6 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               ? "ที่ครอบครัวอาจต้องใช้ในวันข้างหน้า"
               : "แล้วค่อย ๆ เตรียมต่อในจังหวะของคุณ"}
           </p>
-          <div className="auth-visual">
-            <TreeArt />
-          </div>
           <div className="auth-workspace-caption"><span /> พื้นที่เตรียมข้อมูลของคุณ</div>
             <ul className="auth-preparation">
               <li>

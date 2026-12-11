@@ -84,6 +84,21 @@ export function Workspace({ section: initialSection, initialRole }: { section: s
   useEffect(() => {
     setMobile(false);
   }, [section]);
+  const [shown, setShown] = useState(section);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (section === shown) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(section);
+      return;
+    }
+    setLeaving(true);
+    const timer = window.setTimeout(() => {
+      setShown(section);
+      setLeaving(false);
+    }, 140);
+    return () => window.clearTimeout(timer);
+  }, [section, shown]);
   async function logout() {
     try {
       const response = await fetch('/api/auth', {
@@ -211,7 +226,9 @@ export function Workspace({ section: initialSection, initialRole }: { section: s
             </button>
             <Home size={16} />
             <span>/</span>
-            <span>{current?.name || 'ตั้งค่า'}</span>
+            <span key={section} className="breadcrumb-current">
+              {current?.name || 'ตั้งค่า'}
+            </span>
           </div>
           <div className="topbar-right">
             {state?.user.demo && (
@@ -227,7 +244,11 @@ export function Workspace({ section: initialSection, initialRole }: { section: s
             >
               <CircleHelp size={19} />
             </Link>
-            <Link href="/app/settings" className="profile-button">
+            <Link
+              href="/app/settings"
+              className={`profile-button${section === 'settings' ? ' is-open' : ''}`}
+              aria-expanded={section === 'settings'}
+            >
               <span className="avatar">
                 {state?.user.name?.slice(0, 1) || 'ค'}
               </span>
@@ -257,51 +278,56 @@ export function Workspace({ section: initialSection, initialRole }: { section: s
               </button>
             </div>
           )}
-          {error ? (
-            <div className="panel empty">
-              <h1>โหลดข้อมูลไม่สำเร็จ</h1>
-              <p role="alert">{error}</p>
-              <button
-                className="btn btn-primary"
-                onClick={() => {
-                  setError('');
-                  void refresh().catch((e) => setError(e.message));
-                }}
-              >
-                ลองอีกครั้ง
-              </button>
-            </div>
-          ) : !state ? (
-            <div className="skeleton-layout" aria-label="กำลังโหลดข้อมูล">
-              <div />
-              <div />
-              <div />
-            </div>
-          ) : section === 'dashboard' && !family ? (
-            <Dashboard state={state} />
-          ) : (
-            <div className="product-pages">
-              <WorkspacePages
-                section={
-                  family &&
-                  ![
-                    'family',
-                    'checklist',
-                    'assistant',
-                    'tax',
-                    'settings',
-                  ].includes(section)
-                    ? 'family'
-                    : section === 'dashboard'
+          <div
+            key={shown}
+            className={`section-stage${leaving ? ' is-leaving' : ''}`}
+          >
+            {error ? (
+              <div className="panel empty">
+                <h1>โหลดข้อมูลไม่สำเร็จ</h1>
+                <p role="alert">{error}</p>
+                <button
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setError('');
+                    void refresh().catch((e) => setError(e.message));
+                  }}
+                >
+                  ลองอีกครั้ง
+                </button>
+              </div>
+            ) : !state ? (
+              <div className="skeleton-layout" aria-label="กำลังโหลดข้อมูล">
+                <div />
+                <div />
+                <div />
+              </div>
+            ) : shown === 'dashboard' && !family ? (
+              <Dashboard state={state} />
+            ) : (
+              <div className="product-pages">
+                <WorkspacePages
+                  section={
+                    family &&
+                    ![
+                      'family',
+                      'checklist',
+                      'assistant',
+                      'tax',
+                      'settings',
+                    ].includes(shown)
                       ? 'family'
-                      : section
-                }
-                state={state}
-                refresh={refresh}
-                notify={setToast}
-              />
-            </div>
-          )}
+                      : shown === 'dashboard'
+                        ? 'family'
+                        : shown
+                  }
+                  state={state}
+                  refresh={refresh}
+                  notify={setToast}
+                />
+              </div>
+            )}
+          </div>
           <footer className="workspace-footer">
             <span>
               <ShieldCheck size={14} />

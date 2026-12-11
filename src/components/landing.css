@@ -1,4 +1,98 @@
 /* YooTor homepage: generous reading scale, clear product story and natural motion. */
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #17384a;
+  animation: intro-leave 0.9s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
+}
+.logo-intro-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: #f4f7f6;
+  text-align: center;
+}
+.logo-intro-mark svg {
+  display: block;
+  animation: intro-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.logo-intro-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.intro-leaf-left {
+  stroke: #7dcec2;
+  animation: intro-draw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.intro-leaf-right {
+  stroke: #f4f7f6;
+  animation: intro-draw 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+.intro-stem {
+  stroke: #f4f7f6;
+  animation: intro-draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+}
+.intro-thai {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  animation: intro-english-in 1s cubic-bezier(0.16, 1, 0.3, 1) 1.7s forwards;
+}
+.intro-english {
+  margin-top: -10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: #b7d9d0;
+  opacity: 0;
+  animation: intro-english-in 1s cubic-bezier(0.16, 1, 0.3, 1) 1.9s forwards;
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-settle {
+  from {
+    translate: 0 12px;
+    scale: 0.94;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes intro-english-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro {
+    display: none;
+  }
+}
 .landing {
   --landing-copy: #435b53;
   font-size: 16px;
@@ -83,13 +177,64 @@
   margin-top: 4px;
 }
 .landing .hero-art {
-  height: 530px;
+  height: auto;
   width: 100%;
   max-width: none;
   border-radius: 16px;
-  background: #f0f4ed;
-  border: 1px solid #e0e9dd;
+  background: #fff;
+  border: 1px solid #d7e2dc;
   overflow: hidden;
+  padding: 28px 28px 12px;
+}
+.landing .hero-records {
+  display: block;
+}
+.landing .hero-records > p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #24796f;
+}
+.landing .hero-records ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.landing .hero-records li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 0 18px 16px;
+  border-top: 1px solid #e6eeea;
+}
+.landing .hero-records li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 8px;
+  bottom: 8px;
+  border-radius: 8px;
+  background: #e7f3ee;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 0;
+}
+.landing .hero-records li span,
+.landing .hero-records li small {
+  position: relative;
+  z-index: 1;
+}
+.landing .hero-records li span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #17384a;
+}
+.landing .hero-records li small {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #52675d;
 }
 .landing .hero-art > .tree-art {
   width: 100%;
@@ -97,8 +242,8 @@
   right: 0;
   bottom: 50px;
   transform-origin: 50% 94%;
-  filter: saturate(1.14) contrast(1.025);
-  animation: yootor-tree-breeze 6.8s ease-in-out infinite;
+  filter: saturate(1.04) contrast(1.02);
+  animation: yootor-tree-breeze 8s ease-in-out infinite;
 }
 .landing .hero-art.tree-is-paused > .tree-art {
   animation-play-state: paused;
@@ -106,10 +251,10 @@
 @keyframes yootor-tree-breeze {
   0%,
   100% {
-    transform: rotate(-1.8deg) skewX(-0.4deg) translateX(-2px);
+    transform: rotate(-0.7deg);
   }
   50% {
-    transform: rotate(1.8deg) skewX(0.4deg) translateX(2px);
+    transform: rotate(0.7deg);
   }
 }
 .landing .hero-note {
@@ -227,7 +372,7 @@
   color: #397760;
 }
 .landing .journey-icon.gold {
-  color: #977343;
+  color: #17384a;
 }
 .landing .features-section {
   padding: 76px 40px 85px;
@@ -407,7 +552,7 @@
     font-size: 17px;
   }
   .landing .hero-art {
-    height: 470px;
+    height: auto;
   }
   .landing .hero-art > .tree-art {
     height: 330px;
@@ -520,7 +665,7 @@
   }
   .landing .hero-art {
     max-width: 480px;
-    height: 450px;
+    height: auto;
     align-self: center;
     border-radius: 12px;
   }
@@ -731,32 +876,141 @@
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .landing.motion-on .landing-header {
+    animation: yootor-header-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 4.4s
+      backwards;
+  }
   .landing.motion-on .hero-line {
-    animation: yootor-heading-arrive 800ms cubic-bezier(0.22, 1, 0.36, 1)
+    animation: yootor-heading-arrive 800ms cubic-bezier(0.22, 1, 0.36, 1) 4.5s
       backwards;
   }
   .landing.motion-on .hero-line:nth-child(2) {
-    animation-delay: 120ms;
+    animation-delay: 4.7s;
   }
   .landing.motion-on .hero-line:nth-child(3) {
-    animation-delay: 240ms;
+    animation-delay: 4.9s;
   }
   .landing.motion-on .hero-accent::after {
     animation: yootor-underline-arrive 900ms cubic-bezier(0.22, 1, 0.36, 1)
-      450ms backwards;
+      5.3s backwards;
   }
-  .landing.motion-on .hero-description {
-    animation: yootor-copy-arrive 800ms ease-out 350ms backwards;
+  .landing.motion-on .hero-description,
+  .landing.motion-on .hero-moving-copy {
+    animation: yootor-copy-arrive 800ms ease-out 5.2s backwards;
+  }
+  .landing.motion-on .hero-buttons {
+    animation: yootor-pop-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 5.5s
+      backwards;
+  }
+  .landing.motion-on .hero-privacy {
+    animation: yootor-copy-arrive 700ms ease-out 5.7s backwards;
+  }
+  .landing.motion-on .hero-records {
+    animation: yootor-record-card 800ms cubic-bezier(0.22, 1, 0.36, 1) 4.6s
+      backwards;
+  }
+  .landing.motion-on .hero-records li {
+    animation: yootor-record-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .hero-records li:nth-child(1) {
+    animation-delay: 4.9s;
+  }
+  .landing.motion-on .hero-records li:nth-child(2) {
+    animation-delay: 5.15s;
+  }
+  .landing.motion-on .hero-records li:nth-child(3) {
+    animation-delay: 5.4s;
+  }
+  .landing.motion-on .hero-records li::before {
+    animation: yootor-record-mark 3.6s ease-in-out infinite;
+  }
+  .landing.motion-on .hero-records li:nth-child(1)::before {
+    animation-delay: 5.8s;
+  }
+  .landing.motion-on .hero-records li:nth-child(2)::before {
+    animation-delay: 7s;
+  }
+  .landing.motion-on .hero-records li:nth-child(3)::before {
+    animation-delay: 8.2s;
   }
   .landing.motion-on .word-cycle > span {
     opacity: 0;
-    animation: yootor-word-cycle 12s ease-in-out infinite;
+    animation: yootor-word-cycle 6s ease-in-out infinite;
   }
   .landing.motion-on .word-cycle > span:nth-child(2) {
-    animation-delay: -8s;
+    animation-delay: -4s;
   }
   .landing.motion-on .word-cycle > span:nth-child(3) {
-    animation-delay: -4s;
+    animation-delay: -2s;
+  }
+  .landing.motion-on .journey-icon,
+  .landing.motion-on .feature-list article > svg,
+  .landing.motion-on .landing-cta > svg {
+    animation: yootor-float 3.4s ease-in-out infinite;
+  }
+  .landing.motion-on .journey-item:nth-child(3) .journey-icon,
+  .landing.motion-on .feature-list article:nth-child(2) > svg,
+  .landing.motion-on .feature-list article:nth-child(4) > svg {
+    animation-delay: -1.4s;
+  }
+  .landing.motion-on .journey-section[data-revealed="true"] .section-intro,
+  .landing.motion-on .features-section[data-revealed="true"] .section-heading,
+  .landing.motion-on .preview-section[data-revealed="true"] .preview-copy,
+  .landing.motion-on .faq-section[data-revealed="true"] > div:first-child {
+    animation: yootor-pop-up 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .journey-section[data-revealed="true"] .journey-item:nth-child(2) {
+    animation: yootor-slide-left 750ms cubic-bezier(0.22, 1, 0.36, 1) 80ms
+      backwards;
+  }
+  .landing.motion-on .journey-section[data-revealed="true"] .journey-item:nth-child(3) {
+    animation: yootor-slide-right 750ms cubic-bezier(0.22, 1, 0.36, 1) 180ms
+      backwards;
+  }
+  .landing.motion-on .features-section[data-revealed="true"] .feature-list article {
+    animation: yootor-pop-up 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .features-section[data-revealed="true"] .feature-list article:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .landing.motion-on .features-section[data-revealed="true"] .feature-list article:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .landing.motion-on .features-section[data-revealed="true"] .feature-list article:nth-child(4) {
+    animation-delay: 270ms;
+  }
+  .landing.motion-on .preview-section[data-revealed="true"] .mini-dashboard {
+    animation: yootor-slide-right 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .preview-section[data-revealed="true"] .mini-rows .check-icon {
+    animation: yootor-check-pop 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .preview-section[data-revealed="true"] .mini-rows > div:nth-child(2) .check-icon {
+    animation-delay: 160ms;
+  }
+  .landing.motion-on .preview-section[data-revealed="true"] .mini-rows > div:nth-child(3) .check-icon {
+    animation-delay: 320ms;
+  }
+  .landing.motion-on .privacy-section[data-revealed="true"] > svg {
+    animation: yootor-lock 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .landing.motion-on .privacy-section[data-revealed="true"] > div {
+    animation: yootor-slide-right 750ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .faq-section[data-revealed="true"] details {
+    animation: yootor-faq-in 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .landing.motion-on .faq-section[data-revealed="true"] details:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .landing.motion-on .faq-section[data-revealed="true"] details:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .landing.motion-on .faq-section[data-revealed="true"] details:nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .landing.motion-on .landing-cta[data-revealed="true"] {
+    animation: yootor-pop-up 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .landing.motion-on [data-revealed="true"] {
     animation: yootor-section-arrive 700ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -865,10 +1119,125 @@
 .landing.motion-paused .hero-note > svg {
   animation-play-state: paused;
 }
+@keyframes yootor-record-card {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes yootor-record-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes yootor-record-mark {
+  0%,
+  4% {
+    transform: scaleX(0);
+  }
+  12%,
+  40% {
+    transform: scaleX(1);
+  }
+  50%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes yootor-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes yootor-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes yootor-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes yootor-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes yootor-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes yootor-check-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes yootor-lock {
+  0% {
+    transform: rotate(-18deg) scale(0.7);
+  }
+  55% {
+    transform: rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+@keyframes yootor-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 @keyframes yootor-heading-arrive {
   from {
-    opacity: 0.7;
-    transform: translateY(20px);
+    opacity: 0;
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -885,8 +1254,8 @@
 }
 @keyframes yootor-copy-arrive {
   from {
-    opacity: 0.8;
-    transform: translateY(12px);
+    opacity: 0;
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -911,12 +1280,12 @@
   }
   32% {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-18px);
   }
   33%,
   94% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
   }
   100% {
     opacity: 1;

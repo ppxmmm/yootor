@@ -1,23 +1,15 @@
 'use client';
 import Link from 'next/link';
 import {
-  ArrowUpRight,
   ArrowRight,
   Plus,
-  Check,
-  Circle,
   Home,
   Landmark,
   ShieldCheck,
   Car,
-  FileText,
-  Users,
   FolderHeart,
-  Heart,
   Clock,
-  ChevronRight,
 } from 'lucide-react';
-import { TreeArt } from './brand';
 const categoryNames: Record<string, string> = {
   property: 'อสังหาริมทรัพย์',
   bank: 'บัญชีธนาคาร',
@@ -44,20 +36,33 @@ export function Dashboard({ state }: { state: any }) {
     profile = {},
     activities = [],
   } = state;
+  const incompleteAssets = assets.filter((a: any) => a.status !== 'complete');
   const checks = [
     {
       label: 'ข้อมูลส่วนตัว',
+      title: 'ใส่ชื่อของคุณ',
+      text: 'เพื่อให้รู้ว่าพื้นที่นี้เป็นของใคร ก่อนเริ่มบันทึกเรื่องอื่น',
+      action: 'ไปที่ตั้งค่า',
       done: !!profile.name || !!state.user.name,
       href: 'settings',
     },
     {
       label: 'บันทึกทรัพย์สิน',
-      done:
-        assets.length > 0 && assets.every((a: any) => a.status === 'complete'),
+      title: incompleteAssets.length
+        ? 'เติมข้อมูลทรัพย์สินที่ยังไม่ครบ'
+        : 'บันทึกทรัพย์สินรายการแรก',
+      text: incompleteAssets.length
+        ? `มี ${incompleteAssets.length} รายการที่ยังรอรายละเอียด เปิดแล้วเติมให้ครบก่อนไปเรื่องอื่น`
+        : 'เริ่มจากบ้าน บัญชี หรือกรมธรรม์ที่มีอยู่',
+      action: 'เปิดทรัพย์สิน',
+      done: assets.length > 0 && incompleteAssets.length === 0,
       href: 'assets',
     },
     {
       label: 'บุคคลที่ไว้วางใจ',
+      title: 'เลือกคนที่ไว้วางใจหนึ่งคน',
+      text: 'ระบุคนที่อยากให้ช่วยดูข้อมูล เมื่อคุณอนุญาตแล้วเท่านั้น',
+      action: 'เพิ่มคนที่ไว้วางใจ',
       done: contacts.some(
         (c: any) => c.kind === 'trusted' && c.status === 'active',
       ),
@@ -65,36 +70,23 @@ export function Dashboard({ state }: { state: any }) {
     },
     {
       label: 'จัดเก็บเอกสารสำคัญ',
+      title: 'เก็บเอกสารสำคัญไว้ที่เดียว',
+      text: 'เริ่มจากสำเนาหนึ่งฉบับ แล้วค่อยเพิ่มเมื่อพร้อม',
+      action: 'เปิดคลังเอกสาร',
       done: documents.length > 0,
       href: 'documents',
     },
     {
       label: 'บันทึกความประสงค์',
+      title: 'ฝากความตั้งใจถึงครอบครัว',
+      text: 'บันทึกสิ่งที่อยากให้คนข้างหลังรู้ เป็นฉบับร่างสำหรับทบทวน',
+      action: 'บันทึกความตั้งใจ',
       done: instructions.length > 0,
       href: 'instructions',
     },
   ];
-  const score = checks.filter((c) => c.done).length * 20;
-  const tasks = [
-    {
-      title: 'ตรวจสอบเอกสารของทรัพย์สิน',
-      text: 'แนบเอกสารอ้างอิงให้ข้อมูลพร้อมขึ้น',
-      href: 'documents',
-      icon: FileText,
-    },
-    {
-      title: 'บันทึกสิ่งที่อยากส่งต่อ',
-      text: 'ฝากข้อความหรือความประสงค์ให้ครอบครัว',
-      href: 'instructions',
-      icon: Heart,
-    },
-    {
-      title: 'ทบทวนสิทธิ์ของคนสำคัญ',
-      text: 'เลือกข้อมูลที่คุณต้องการให้เข้าถึง',
-      href: 'contacts',
-      icon: Users,
-    },
-  ];
+  const doneCount = checks.filter((c) => c.done).length;
+  const next = checks.find((c) => !c.done);
   return (
     <>
       <div className="page-heading">
@@ -106,137 +98,34 @@ export function Dashboard({ state }: { state: any }) {
             <span className="greeting-sun">☀</span>
           </h1>
           <p className="muted">
-            ทุกสิ่งที่เตรียมวันนี้ คือความห่วงใยที่ส่งต่อถึงคนที่คุณรัก
+            ทำทีละเรื่อง แล้วกลับมาเติมเมื่อพร้อม
           </p>
         </div>
-        <Link className="btn btn-primary" href="/app/assets?new=1">
-          <Plus size={18} />
-          เพิ่มทรัพย์สิน
-        </Link>
       </div>
-      <div className="overview-top">
-        <section className="panel readiness-panel">
-          <div className="panel-head">
-            <h2>ความพร้อมในการส่งต่อ</h2>
-            <span className="tag tag-success">ค่อย ๆ เตรียมไปด้วยกัน</span>
-          </div>
-          <div className="readiness-body">
-            <div className="readiness-ring">
-              <svg viewBox="0 0 160 160">
-                <circle
-                  cx="80"
-                  cy="80"
-                  r="65"
-                  fill="none"
-                  stroke="#edf1ef"
-                  strokeWidth="10"
-                />
-                <circle
-                  cx="80"
-                  cy="80"
-                  r="65"
-                  fill="none"
-                  stroke="#2f8c88"
-                  strokeWidth="10"
-                  strokeLinecap="round"
-                  strokeDasharray={`${score * 4.084} 408.4`}
-                  transform="rotate(-90 80 80)"
-                />
-              </svg>
-              <div>
-                <strong>
-                  {score}
-                  <span>%</span>
-                </strong>
-                <small>ความพร้อมของคุณ</small>
-              </div>
-            </div>
-            <div className="readiness-list">
-              {checks.map((c) => (
-                <Link href={`/app/${c.href}`} key={c.label}>
-                  <span className={c.done ? 'check-icon' : 'unchecked'}>
-                    {c.done ? <Check size={12} /> : <Circle size={16} />}
-                  </span>
-                  <span>{c.label}</span>
-                  <ChevronRight size={14} />
-                </Link>
-              ))}
-            </div>
-          </div>
-          <p className="metric-note">
-            คะแนนการจัดระเบียบข้อมูลของอยู่ต่อ ไม่ใช่การประเมินทางกฎหมาย
-          </p>
-        </section>
-        <section className="care-panel">
-          <div>
-            <span className="care-mark">
-              <Heart size={17} />
-            </span>
-            <h2>
-              เตรียมวันนี้
-              <br />
-              ให้ความห่วงใยอยู่ต่อ
-            </h2>
-            <p>
-              เริ่มทีละนิด เพื่อให้วันข้างหน้า
-              <br />
-              ของคนที่คุณรักง่ายขึ้น
-            </p>
-            <Link href="/app/instructions">
-              บันทึกความตั้งใจของคุณ <ArrowRight size={16} />
-            </Link>
-          </div>
-          <TreeArt />
-        </section>
-      </div>
-      <div className="stats-grid">
-        <Link className="panel stat" href="/app/assets">
-          <span className="stat-icon">
-            <Landmark size={22} />
-          </span>
-          <div>
-            <p>มูลค่าทรัพย์สินที่บันทึก</p>
-            <strong>
-              ฿{' '}
-              {baht(
-                assets.reduce(
-                  (n: number, a: any) => n + Number(a.value || 0),
-                  0,
-                ),
-              )}
-            </strong>
-            <small>จากทรัพย์สิน {assets.length} รายการ · มูลค่าโดยประมาณ</small>
-          </div>
-          <ArrowUpRight size={16} />
+      <section className="panel next-step">
+        <p className="next-step-kicker">
+          {next ? 'เรื่องถัดไป' : 'บันทึกในอยู่ต่อ'}
+        </p>
+        <h2>
+          {next ? next.title : 'บันทึกครบทั้ง 5 เรื่องแล้ว'}
+        </h2>
+        <p>
+          {next
+            ? next.text
+            : 'กลับมาทบทวนได้เมื่อมีข้อมูลใหม่ การบันทึกครบไม่ได้หมายความว่าเอกสารทางกฎหมายเสร็จแล้ว'}
+        </p>
+        <Link
+          className="btn btn-primary"
+          href={next ? `/app/${next.href}` : '/app/checklist'}
+        >
+          {next ? next.action : 'ทบทวนรายการ'}
+          <ArrowRight size={16} />
         </Link>
-        <Link className="panel stat" href="/app/documents">
-          <span className="stat-icon blue">
-            <FileText size={22} />
-          </span>
-          <div>
-            <p>เอกสารสำคัญ</p>
-            <strong>
-              {documents.length} <span>รายการ</span>
-            </strong>
-            <small>จัดเก็บไว้สำหรับวันที่จำเป็น</small>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-        <Link className="panel stat" href="/app/contacts">
-          <span className="stat-icon gold">
-            <Users size={22} />
-          </span>
-          <div>
-            <p>บุคคลที่ไว้วางใจ</p>
-            <strong>
-              {contacts.filter((c: any) => c.kind === 'trusted').length}{' '}
-              <span>คน</span>
-            </strong>
-            <small>คนสำคัญที่คุณเลือกให้ช่วยดูแล</small>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-      </div>
+        <div className="next-step-progress">
+          <p>บันทึกแล้ว {doneCount} จาก {checks.length} เรื่อง</p>
+          <p>นับเฉพาะข้อมูลในอยู่ต่อ ไม่ใช่ความคืบหน้าทางกฎหมายหรือภาษี</p>
+        </div>
+      </section>
       <div className="overview-bottom">
         <section className="panel asset-preview">
           <div className="panel-head">
@@ -301,32 +190,6 @@ export function Dashboard({ state }: { state: any }) {
             <ShieldCheck size={14} />
             <span>ข้อมูลส่วนตัว แสดงเฉพาะคุณและผู้ที่ได้รับอนุญาต</span>
           </div>
-        </section>
-        <section className="panel next-actions">
-          <div className="panel-head">
-            <h2>ก้าวต่อไปของคุณ</h2>
-            <span className="step-icon">
-              <ArrowUpRight size={17} />
-            </span>
-          </div>
-          <p className="muted next-intro">
-            เติมรายละเอียดเล็ก ๆ ให้ความพร้อมสมบูรณ์ขึ้น
-          </p>
-          {tasks.map((t) => (
-            <Link href={`/app/${t.href}`} className="next-action" key={t.title}>
-              <span className="action-square">
-                <t.icon size={18} />
-              </span>
-              <span>
-                <strong>{t.title}</strong>
-                <small>{t.text}</small>
-              </span>
-              <ChevronRight size={16} />
-            </Link>
-          ))}
-          <Link className="checklist-link" href="/app/checklist">
-            ดูรายการเตรียมความพร้อมทั้งหมด <ArrowRight size={16} />
-          </Link>
         </section>
       </div>
       <section className="panel activity-panel">

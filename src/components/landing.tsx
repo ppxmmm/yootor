@@ -17,7 +17,7 @@ import {
   X,
   LoaderCircle,
 } from "lucide-react";
-import { Brand, TreeArt } from "./brand";
+import { Brand, LogoIntro } from "./brand";
 import "./landing.css";
 export function Landing({ signedIn = false }: { signedIn?: boolean }) {
   const [busy, setBusy] = useState(false),
@@ -72,6 +72,7 @@ export function Landing({ signedIn = false }: { signedIn?: boolean }) {
       ref={landingRef}
       className="landing motion-on"
     >
+      <LogoIntro />
       <header
         className="landing-header"
         onKeyDown={(event) => {
@@ -166,28 +167,22 @@ export function Landing({ signedIn = false }: { signedIn?: boolean }) {
               พื้นที่ส่วนตัวของคุณ เลือกได้ว่าใครเข้าถึงข้อมูลใด
             </p>
           </div>
-          <div className="hero-art">
-            <TreeArt />
-            <div className="hero-note">
-              <Heart size={19} />
-              <p>
-                เพราะความห่วงใย
-                <br />
-                <strong>ไม่ได้จบลงที่การจากลา</strong>
-              </p>
-            </div>
-            <div className="floating-document">
-              <span className="icon-box">
-                <FolderHeart size={24} />
-              </span>
-              <div>
-                <strong>เรื่องสำคัญ รวมไว้ที่เดียว</strong>
-                <span>ภาษี · กรมธรรม์ · พินัยกรรม</span>
-              </div>
-              <span className="floating-check">
-                <Check size={14} />
-              </span>
-            </div>
+          <div className="hero-art hero-records" aria-hidden="true">
+            <p>สิ่งที่จัดไว้ในที่เดียว</p>
+            <ul>
+              <li>
+                <span>ภาษีเจ้ามรดก</span>
+                <small>แยกปีที่เสียชีวิต กองมรดก และผู้รับ</small>
+              </li>
+              <li>
+                <span>กรมธรรม์ประกันชีวิต</span>
+                <small>เลขกรมธรรม์ บริษัท และผู้รับประโยชน์</small>
+              </li>
+              <li>
+                <span>พินัยกรรมฉบับร่าง</span>
+                <small>ทบทวนข้อความก่อนลงนามเอง</small>
+              </li>
+            </ul>
           </div>
         </section>
         <section className="journey-section" id="how">
