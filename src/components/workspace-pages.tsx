@@ -1023,7 +1023,7 @@ function Page({ section, state, refresh, notify }: Props) {
         <div className="panel wp-settings-section">
           <h2>ข้อมูลของคุณ</h2>
           <p className="muted">
-            ดาวน์โหลดข้อมูลทั้งหมดในรูปแบบ JSON เพื่อเก็บสำเนาส่วนตัว
+            ดาวน์โหลดสำเนาที่อ่านได้ เป็นไฟล์ข้อความสำหรับเก็บไว้ส่วนตัว
           </p>
           <a className="btn btn-secondary" href="/api/export" download>
             <Download size={17} />

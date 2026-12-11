@@ -319,26 +319,19 @@ test('new owner registers, saves profile and uses the mobile navigation without 
   });
 });
 
-test('mock account autofill populates auth forms and only signs in after confirmation', async ({
+test('demo entry signs in, and registration autofill stays editable', async ({
   page,
 }) => {
   await page.goto('/login');
-  await page
-    .getByRole('button', { name: 'กรอกข้อมูลตัวอย่าง', exact: true })
-    .click();
-  await expect(page.getByLabel('อีเมล', { exact: true })).toHaveValue(
-    'somchai@example.test',
-  );
-  await expect(page.getByLabel('รหัสผ่าน', { exact: true })).toHaveValue(
-    'YooTor-demo-2026',
-  );
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(
+    page.getByRole('button', { name: 'กรอกข้อมูลตัวอย่าง', exact: true }),
+  ).toHaveCount(0);
   const auth = page.waitForRequest(
     (request) =>
       request.url().endsWith('/api/auth') && request.method() === 'POST',
   );
   await page
-    .getByRole('button', { name: 'เข้าสู่ระบบตัวอย่าง', exact: true })
+    .getByRole('button', { name: 'ทดลองใช้งานด้วยข้อมูลสมมติ', exact: true })
     .click();
   expect((await auth).postDataJSON()).toEqual({
     action: 'demo',

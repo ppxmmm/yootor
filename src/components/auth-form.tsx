@@ -36,17 +36,10 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     setValues((v) => ({ ...v, [key]: value }));
     setMockFilled(false);
   };
-  const mockLogin =
-    !register &&
-    mockFilled &&
-    values.email === "somchai@example.test" &&
-    values.password === "YooTor-demo-2026";
   function fillMockAccount() {
     setValues({
       name: "สมชาย ใจดี",
-      email: register
-        ? `somchai-demo-${crypto.randomUUID()}@example.test`
-        : "somchai@example.test",
+      email: `somchai-demo-${crypto.randomUUID()}@example.test`,
       password: "YooTor-demo-2026",
       consent: false,
       role: "OWNER",
@@ -71,12 +64,10 @@ export function AuthForm({ register = false }: { register?: boolean }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          mockLogin
-            ? { action: "demo", role: "OWNER" }
-            : {
-                ...values,
-                action: register ? "register" : "login",
-              },
+          {
+            ...values,
+            action: register ? "register" : "login",
+          },
         ),
       });
       const body = await res.json();
@@ -317,9 +308,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
                   ? step === 0
                     ? "ถัดไป"
                     : "สร้างบัญชีและเริ่มวางแผน"
-                  : mockLogin
-                    ? "เข้าสู่ระบบตัวอย่าง"
-                    : "เข้าสู่ระบบ"}
+                  : "เข้าสู่ระบบ"}
               <ArrowRight size={17} />
             </button>
             {register && step === 1 && (
@@ -332,7 +321,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               </button>
             )}
           </form>
-          {(!register || step === 0) && (
+          {register && step === 0 && (
             <div className="auth-mock-panel">
               <div>
                 <FlaskConical size={17} />
@@ -348,9 +337,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               </button>
               <p aria-live="polite">
                 {mockFilled
-                  ? register
-                    ? "กรอกข้อมูลตัวอย่างแล้ว คุณแก้ไขและกดถัดไปได้ โดยยังต้องยืนยันความยินยอมด้วยตนเอง"
-                    : "กรอกข้อมูลแล้ว กดเข้าสู่ระบบตัวอย่างเพื่อเปิดบัญชีทดลองของคุณสมชาย"
+                  ? "กรอกข้อมูลตัวอย่างแล้ว คุณแก้ไขและกดถัดไปได้ โดยยังต้องยืนยันความยินยอมด้วยตนเอง"
                   : "เติมข้อมูลให้โดยอัตโนมัติ เพื่อทดลองขั้นตอนด้วยตัวคุณเอง"}
               </p>
             </div>
